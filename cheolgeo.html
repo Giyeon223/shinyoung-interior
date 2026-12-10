@@ -182,12 +182,21 @@
 
   /* 푸터 */
   .site-footer {
-    background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 34px 20px;
-    font-size: 13px; color: #64748b;
+    width: 100%;
+    background: #f1f5f9;
+    border-top: 1px solid #e2e8f0;
+    padding: 34px 20px;
+    font-size: 13px;
+    color: #64748b;
   }
   .footer-inner {
-    max-width: 1080px; margin: 0 auto;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
   }
   .footer-brand { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
   .footer-inner a { color: #2563eb; font-weight: 700; text-decoration: none; }
@@ -325,7 +334,8 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand">신영인테리어</div>
-        <div>담당자: 정기연 · 문의: <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>담당자: 정기연 · E-mail : <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>Tel : <a href="tel:0326661919">032)666-1919</a> / <a href="tel:01094955353">010-9495-5353</a></div>
         <div>주소: 경기도 부천시 석천로30번길 41 1층</div>
       </div>
       <div>
@@ -360,112 +370,4 @@
       gangEl.checked = !gangEl.checked;
       if (gangEl.checked) ganghwaEl.checked = false;
     } else {
-      ganghwaEl.checked = !ganghwaEl.checked;
-      if (ganghwaEl.checked) gangEl.checked = false;
-    }
-    calcCheolgeo();
-  }
-
-  function onMaruChange(type) {
-    const gangEl = document.getElementById('maruGang');
-    const ganghwaEl = document.getElementById('maruGanghwa');
-    if (type === 'gang' && gangEl.checked) {
-      ganghwaEl.checked = false;
-    } else if (type === 'ganghwa' && ganghwaEl.checked) {
-      gangEl.checked = false;
-    }
-    calcCheolgeo();
-  }
-
-  function toggleOpt(id) {
-    const el = document.getElementById(id);
-    el.checked = !el.checked;
-    calcCheolgeo();
-  }
-
-  function calcCheolgeo() {
-    const pyeong = parseFloat(document.getElementById('cheolgeoPyeong').value);
-    const hasGang = document.getElementById('maruGang').checked;
-    const hasGanghwa = document.getElementById('maruGanghwa').checked;
-    const hasEntrance = document.getElementById('optEntrance').checked;
-    const hasGas = document.getElementById('optGas').checked;
-
-    document.getElementById('cardMaruGang').classList.toggle('active', hasGang);
-    document.getElementById('cardMaruGanghwa').classList.toggle('active', hasGanghwa);
-    document.getElementById('cardEntrance').classList.toggle('active', hasEntrance);
-    document.getElementById('cardGas').classList.toggle('active', hasGas);
-
-    if (!pyeong || pyeong <= 0) {
-      document.getElementById('totalPrice').textContent = "0원";
-      document.getElementById('priceDetail').textContent = "공급 평형을 입력하시면 자동으로 계산됩니다.";
-      lastSummaryText = "";
-      return;
-    }
-
-    let total = pyeong * BASE_PER_PYEONG;
-    const selectedLabels = [];
-
-    if (hasGang) {
-      total += pyeong * GANGMARU_PER_PYEONG;
-      selectedLabels.push("강마루 철거");
-    }
-    if (hasGanghwa) {
-      total += pyeong * GANGHWAMARU_PER_PYEONG;
-      selectedLabels.push("강화마루 철거");
-    }
-    if (hasEntrance) {
-      total += ENTRANCE_COST;
-      selectedLabels.push("현관 철거");
-    }
-    if (hasGas) {
-      total += GAS_COST;
-      selectedLabels.push("도시가스 철거");
-    }
-
-    const formatted = formatWon(total);
-    const optText = selectedLabels.length > 0 ? selectedLabels.join(", ") : "추가 항목 없음";
-
-    document.getElementById('totalPrice').textContent = formatted;
-    document.getElementById('priceDetail').textContent =
-      `공급 ${pyeong}평 · 선택 항목: ${optText}`;
-
-    lastSummaryText =
-      `[신영인테리어 철거 예상 견적]\n` +
-      `- 공급 평형: ${pyeong}평\n` +
-      `- 선택 항목: ${optText}\n` +
-      `- 예상 견적: ${formatted}\n` +
-      `문의: 신영인테리어 정기연 (www3027@hanmail.net)`;
-  }
-
-  function resetCheolgeo() {
-    document.getElementById('cheolgeoPyeong').value = 24;
-    document.getElementById('maruGang').checked = false;
-    document.getElementById('maruGanghwa').checked = false;
-    document.getElementById('optEntrance').checked = false;
-    document.getElementById('optGas').checked = false;
-    calcCheolgeo();
-  }
-
-  function copyEstimate() {
-    if (!lastSummaryText) {
-      alert("먼저 공급 평형을 입력해 주세요!");
-      return;
-    }
-    navigator.clipboard.writeText(lastSummaryText).then(() => {
-      alert("견적 내용이 복사되었습니다!");
-    }).catch(() => {
-      const ta = document.createElement("textarea");
-      ta.value = lastSummaryText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      alert("견적 내용이 복사되었습니다!");
-    });
-  }
-
-  calcCheolgeo();
-</script>
-
-</body>
-</html>
+      ganghwaEl.checked = !

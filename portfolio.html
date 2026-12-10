@@ -6,9 +6,10 @@
 <title>시공사례 · 포트폴리오 | 신영인테리어</title>
 <style>
   * { box-sizing: border-box; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
 
-  /* 상단 네비게이션 (index.html과 동일 디자인) */
+  /* 상단 네비게이션 */
   .navbar {
     position: sticky; top: 0; z-index: 100;
     background: rgba(255, 255, 255, 0.96);
@@ -26,7 +27,7 @@
   .brand-text-group { display: flex; flex-direction: column; line-height: 1.15; }
   .brand-ko { font-size: 20px; font-weight: 900; color: #0f172a; letter-spacing: -0.6px; }
   .brand-sub-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-  .brand-en { font-size: 10px; font-weight: 800; color: #1e293b; letter-spacing: 0.4px; }
+  .brand-en { font-size: 10px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px; }
   .brand-spec { font-size: 10.5px; font-weight: 600; color: #64748b; }
 
   .nav-links { display: flex; gap: 22px; }
@@ -155,12 +156,13 @@
 
   /* 푸터 */
   .site-footer {
+    width: 100%;
     background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 34px 20px;
     font-size: 13px; color: #64748b;
   }
   .footer-inner {
     max-width: 1080px; margin: 0 auto;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
   }
   .footer-brand { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
   .footer-inner a { color: #2563eb; font-weight: 700; text-decoration: none; }
@@ -171,7 +173,7 @@
   <!-- 상단 네비게이션 -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand-logo" aria-label="신영인테리어 홈">
+      <a href="./index.html" onclick="window.location.href='./index.html'; return false;" class="brand-logo" aria-label="신영인테리어 홈">
         <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 10L16 35V56L37 68V83H22V76H14V91H45V63L24 51V39L50 20L66 32V22H74V38L84 45V56L76 51V48L50 29" fill="#0F172A"/>
           <path d="M50 10L66 22V14H74V28L84 35V46L50 21V10Z" fill="#1E3A8A"/>
@@ -188,9 +190,9 @@
       </a>
 
       <nav class="nav-links">
-        <a href="index.html#calculator">견적 계산기</a>
-        <a href="portfolio.html" class="active">시공사례</a>
-        <a href="index.html#contact">견적 문의</a>
+        <a href="./index.html#calculator">견적 계산기</a>
+        <a href="./portfolio.html" class="active">시공사례</a>
+        <a href="./index.html#contact">견적 문의</a>
       </nav>
     </div>
   </header>
@@ -224,7 +226,7 @@
       <h3>우리 집·매장 예상 견적이 궁금하신가요?</h3>
       <p>간편 견적 계산기로 먼저 비용을 확인해 보시거나 이메일로 도면·사진을 보내주세요.</p>
       <div class="cta-btns">
-        <a href="index.html#calculator" class="btn-blue">셀프 견적 계산기 바로가기</a>
+        <a href="./index.html#calculator" class="btn-blue">셀프 견적 계산기 바로가기</a>
         <a href="mailto:www3027@hanmail.net" class="btn-outline">이메일 상담 (www3027@hanmail.net)</a>
       </div>
     </div>
@@ -235,7 +237,8 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand">신영인테리어</div>
-        <div>담당자: 정기연 · 문의: <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>담당자: 정기연 · E-mail : <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>Tel : <a href="tel:0326661919">032)666-1919</a> / <a href="tel:01094955353">010-9495-5353</a></div>
         <div>주소: 경기도 부천시 석천로30번길 41 1층</div>
       </div>
       <div>
@@ -246,12 +249,6 @@
   </footer>
 
 <script>
-  /*
-    [나중에 현장 사진 추가하는 방법]
-    아래 각 항목의 imgSrc: "" 안에 같은 폴더에 넣은 사진 파일명을 적어주시면
-    도면 일러스트 대신 실제 현장 사진이 자동으로 표시됩니다!
-    예: imgSrc: "site1.jpg"
-  */
   const projects = [
     {
       category: "apt",
@@ -316,79 +313,61 @@
   ];
 
   function getBlueprintSvg(category) {
-    if (category === 'bath') {
-      return `
-        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
-          <rect x="12" y="12" width="56" height="56" rx="8" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/>
-          <line x1="12" y1="30" x2="68" y2="30" stroke="#93C5FD" stroke-width="1.5"/>
-          <line x1="12" y1="49" x2="68" y2="49" stroke="#93C5FD" stroke-width="1.5"/>
-          <line x1="30" y1="12" x2="30" y2="68" stroke="#93C5FD" stroke-width="1.5"/>
-          <line x1="49" y1="12" x2="49" y2="68" stroke="#93C5FD" stroke-width="1.5"/>
-        </svg>`;
-    } else if (category === 'commercial' || category === 'public') {
-      return `
-        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
-          <rect x="14" y="18" width="52" height="46" rx="6" stroke="#1E3A8A" stroke-width="2" fill="#FFFFFF"/>
-          <rect x="23" y="27" width="12" height="10" stroke="#2563EB" stroke-width="1.8"/>
-          <rect x="45" y="27" width="12" height="10" stroke="#2563EB" stroke-width="1.8"/>
-          <rect x="34" y="45" width="12" height="19" stroke="#2563EB" stroke-width="1.8"/>
-        </svg>`;
+    if (category === "bath") {
+      return '<svg width="64" height="64" viewBox="0 0 80 80" fill="none"><rect x="12" y="12" width="56" height="56" rx="8" stroke="#2563EB" stroke-width="2" fill="#FFFFFF"/><line x1="12" y1="30" x2="68" y2="30" stroke="#93C5FD" stroke-width="1.5"/><line x1="12" y1="49" x2="68" y2="49" stroke="#93C5FD" stroke-width="1.5"/><line x1="30" y1="12" x2="30" y2="68" stroke="#93C5FD" stroke-width="1.5"/><line x1="49" y1="12" x2="49" y2="68" stroke="#93C5FD" stroke-width="1.5"/></svg>';
     }
-    return `
-      <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
-        <path d="M40 14L14 34V64H66V34L40 14Z" stroke="#1E3A8A" stroke-width="2" fill="#FFFFFF"/>
-        <line x1="40" y1="34" x2="40" y2="64" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <line x1="14" y1="46" x2="66" y2="46" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <rect x="33" y="50" width="14" height="14" stroke="#2563EB" stroke-width="1.8"/>
-      </svg>`;
+    if (category === "commercial" || category === "public") {
+      return '<svg width="64" height="64" viewBox="0 0 80 80" fill="none"><rect x="14" y="18" width="52" height="46" rx="6" stroke="#1E3A8A" stroke-width="2" fill="#FFFFFF"/><rect x="23" y="27" width="12" height="10" stroke="#2563EB" stroke-width="1.8"/><rect x="45" y="27" width="12" height="10" stroke="#2563EB" stroke-width="1.8"/><rect x="34" y="45" width="12" height="19" stroke="#2563EB" stroke-width="1.8"/></svg>';
+    }
+    return '<svg width="64" height="64" viewBox="0 0 80 80" fill="none"><path d="M40 14L14 34V64H66V34L40 14Z" stroke="#1E3A8A" stroke-width="2" fill="#FFFFFF"/><line x1="40" y1="34" x2="40" y2="64" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="14" y1="46" x2="66" y2="46" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="33" y="50" width="14" height="14" stroke="#2563EB" stroke-width="1.8"/></svg>';
   }
 
   function renderProjects(filterCat) {
-    const grid = document.getElementById('portfolioGrid');
-    grid.innerHTML = '';
+    const grid = document.getElementById("portfolioGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
 
-    const list = filterCat === 'all'
+    const list = filterCat === "all"
       ? projects
       : projects.filter(p => p.category === filterCat);
 
     list.forEach(item => {
-      const card = document.createElement('article');
-      card.className = 'project-card';
+      const card = document.createElement("article");
+      card.className = "project-card";
 
       const thumbInner = item.imgSrc
-        ? `<img src="${item.imgSrc}" alt="${item.title}">`
-        : `${getBlueprintSvg(item.category)}
-           <div class="placeholder-label">현장 사진 순차 업데이트 예정</div>
-           <div class="placeholder-sub">신영인테리어 표준 시공 사양</div>`;
+        ? '<img src="' + item.imgSrc + '" alt="' + item.title + '">'
+        : getBlueprintSvg(item.category) +
+          '<div class="placeholder-label">현장 사진 순차 업데이트 예정</div>' +
+          '<div class="placeholder-sub">신영인테리어 표준 시공 사양</div>';
 
-      const tagsHtml = item.tags.map(t => `<span class="mini-tag">#${t}</span>`).join('');
+      const tagsHtml = item.tags.map(t => '<span class="mini-tag">#' + t + '</span>').join("");
 
-      card.innerHTML = `
-        <div class="thumb-box">
-          <span class="thumb-status">${item.badge}</span>
-          ${thumbInner}
-          <span class="thumb-area-tag">${item.area}</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-cat">${item.categoryName}</div>
-            <h3 class="card-title">${item.title}</h3>
-            <p class="card-spec">${item.desc}</p>
-          </div>
-          <div class="card-tags">${tagsHtml}</div>
-        </div>
-      `;
+      card.innerHTML =
+        '<div class="thumb-box">' +
+          '<span class="thumb-status">' + item.badge + '</span>' +
+          thumbInner +
+          '<span class="thumb-area-tag">' + item.area + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div>' +
+            '<div class="card-cat">' + item.categoryName + '</div>' +
+            '<h3 class="card-title">' + item.title + '</h3>' +
+            '<p class="card-spec">' + item.desc + '</p>' +
+          '</div>' +
+          '<div class="card-tags">' + tagsHtml + '</div>' +
+        '</div>';
       grid.appendChild(card);
     });
   }
 
   function filterProjects(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
     renderProjects(cat);
   }
 
-  renderProjects('all');
+  renderProjects("all");
 </script>
 
 </body>
