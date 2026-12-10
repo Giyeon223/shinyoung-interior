@@ -8,58 +8,41 @@
   * { box-sizing: border-box; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    color: #1e293b;
-    line-height: 1.6;
-    background-color: #f4f7fb;
+    margin: 0; color: #1e293b; line-height: 1.6; background-color: #f4f7fb;
     background-image:
       linear-gradient(to right, rgba(30, 58, 138, 0.045) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(30, 58, 138, 0.045) 1px, transparent 1px);
     background-size: 28px 28px;
   }
-
-  /* 상단 네비게이션 */
   .navbar {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
     border-bottom: 1px solid #e2e8f0;
   }
   .nav-inner {
     max-width: 1080px; margin: 0 auto; padding: 12px 20px;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .brand-logo {
-    display: inline-flex; align-items: center; gap: 11px;
-    text-decoration: none; color: #0f172a;
-  }
+  .brand-logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #0f172a; }
   .brand-text-group { display: flex; flex-direction: column; line-height: 1.15; }
   .brand-ko { font-size: 20px; font-weight: 900; color: #0f172a; letter-spacing: -0.6px; }
   .brand-sub-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
   .brand-en { font-size: 10px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px; }
   .brand-spec { font-size: 10.5px; font-weight: 600; color: #64748b; }
-
   .nav-links { display: flex; gap: 22px; }
-  .nav-links a {
-    text-decoration: none; color: #334155; font-size: 14px; font-weight: 700; transition: 0.2s;
-  }
+  .nav-links a { text-decoration: none; color: #334155; font-size: 14px; font-weight: 700; transition: 0.2s; }
   .nav-links a:hover, .nav-links a.active { color: #2563eb; }
   @media (max-width: 640px) {
     .brand-spec { display: none; }
     .nav-links { gap: 12px; }
     .nav-links a { font-size: 13px; }
   }
-
-  /* 페이지 상단 헤더 */
   .page-header {
     position: relative; overflow: hidden;
     background: linear-gradient(135deg, #0b132b 0%, #172554 55%, #1e3a8a 100%);
     color: #ffffff; padding: 44px 20px 42px; text-align: center;
   }
-  .hero-blueprint {
-    position: absolute; right: 0; top: 0; height: 100%; width: 55%;
-    opacity: 0.14; pointer-events: none;
-  }
+  .hero-blueprint { position: absolute; right: 0; top: 0; height: 100%; width: 55%; opacity: 0.14; pointer-events: none; }
   .page-header-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
   .page-badge {
     display: inline-block; padding: 5px 14px; border-radius: 999px;
@@ -68,45 +51,22 @@
   }
   .page-header h1 { font-size: 28px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.5px; }
   .page-header p { font-size: 14px; color: #cbd5e1; margin: 0; }
-  @media (max-width: 440px) {
-    .page-header h1 { font-size: 23px; }
-  }
-
-  /* 계산기 래퍼 */
+  @media (max-width: 440px) { .page-header h1 { font-size: 23px; } }
   .calc-wrap { padding: 36px 15px 56px; display: flex; justify-content: center; }
   .container {
     width: 100%; max-width: 620px; background: #ffffff; border-radius: 16px;
     border: 1px solid #e2e8f0; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); padding: 26px 24px;
   }
-  .calc-top-bar {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
-  }
-  .back-link {
-    font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none;
-  }
+  .calc-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .back-link { font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none; }
   .back-link:hover { text-decoration: underline; }
-  .badge {
-    padding: 4px 10px; background: #eff6ff; color: #1d4ed8;
-    font-size: 11.5px; font-weight: 700; border-radius: 999px;
-  }
-
-  .section-head-row {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;
-  }
+  .badge { padding: 4px 10px; background: #eff6ff; color: #1d4ed8; font-size: 11.5px; font-weight: 700; border-radius: 999px; }
+  .section-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
   .section-head-row label { margin: 0; font-size: 13.5px; font-weight: 700; color: #334155; }
-  .row-count-pill {
-    font-size: 11.5px; font-weight: 700; color: #1e3a8a; background: #eff6ff;
-    padding: 3px 9px; border-radius: 999px;
-  }
-
+  .row-count-pill { font-size: 11.5px; font-weight: 700; color: #1e3a8a; background: #eff6ff; padding: 3px 9px; border-radius: 999px; }
   .item-list { display: flex; flex-direction: column; gap: 10px; }
-  .item-row {
-    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
-    padding: 12px; display: flex; flex-direction: column; gap: 8px;
-  }
-  .item-top-grid {
-    display: grid; grid-template-columns: 1.5fr 0.85fr 0.85fr 0.6fr auto; gap: 8px; align-items: end;
-  }
+  .item-row { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .item-top-grid { display: grid; grid-template-columns: 1.5fr 0.85fr 0.85fr 0.6fr auto; gap: 8px; align-items: end; }
   @media (max-width: 560px) {
     .item-top-grid { grid-template-columns: 1fr 1fr; }
     .item-top-grid .type-col { grid-column: 1 / -1; }
@@ -116,29 +76,19 @@
     width: 100%; padding: 10px 11px; border: 1.5px solid #d1d5db; border-radius: 9px;
     font-size: 14.5px; outline: none; transition: 0.2s; background: #fff; color: #111827;
   }
-  input[type="number"]:focus, select:focus {
-    border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-  }
+  input[type="number"]:focus, select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
   input::placeholder { color: #9ca3af; }
-
   .remove-btn {
     height: 41px; padding: 0 11px; border: 1px solid #fecaca; background: #fef2f2;
-    color: #dc2626; border-radius: 9px; font-size: 13px; font-weight: 700;
-    cursor: pointer; transition: 0.15s; white-space: nowrap;
+    color: #dc2626; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .remove-btn:hover { background: #fee2e2; }
-  .row-sub-price {
-    font-size: 12px; font-weight: 700; color: #1e3a8a; text-align: right; min-height: 18px;
-  }
-
+  .row-sub-price { font-size: 12px; font-weight: 700; color: #1e3a8a; text-align: right; min-height: 18px; }
   .add-row-btn {
     width: 100%; margin-top: 10px; padding: 11px; border: 1.5px dashed #2563eb;
-    background: #eff6ff; color: #1d4ed8; border-radius: 10px; font-size: 13.5px;
-    font-weight: 700; cursor: pointer; transition: 0.15s;
+    background: #eff6ff; color: #1d4ed8; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
   }
   .add-row-btn:hover { background: #dbeafe; }
-
-  /* 견적 결과 박스 & 반짝이 효과 */
   .result-box {
     position: relative; overflow: hidden;
     background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
@@ -150,48 +100,28 @@
     background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
     transform: rotate(25deg); animation: shine 3.2s infinite ease-in-out; pointer-events: none;
   }
-  @keyframes shine {
-    0% { left: -60%; }
-    45% { left: 130%; }
-    100% { left: 130%; }
-  }
+  @keyframes shine { 0% { left: -60%; } 45% { left: 130%; } 100% { left: 130%; } }
   .result-title { font-size: 13px; opacity: 0.92; margin-bottom: 6px; }
   .result-price { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 4px 0; }
   .result-detail { font-size: 13px; opacity: 0.94; margin-top: 6px; line-height: 1.55; }
-
-  .note-text {
-    margin-top: 12px; font-size: 11.5px; color: #64748b; line-height: 1.55; text-align: center;
-  }
-
-  /* 복사 버튼 */
+  .note-text { margin-top: 12px; font-size: 11.5px; color: #64748b; line-height: 1.55; text-align: center; }
   .copy-btn {
     width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px;
-    background: #10b981; color: #fff; font-size: 15px; font-weight: 700;
-    cursor: pointer; transition: 0.2s;
+    background: #10b981; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
   }
   .copy-btn:hover { background: #059669; }
-  .copy-btn:active { transform: scale(0.99); }
-
-  /* 푸터 */
-  .site-footer {
-    background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 34px 20px;
-    font-size: 13px; color: #64748b;
-  }
-  .footer-inner {
-    max-width: 1080px; margin: 0 auto;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-  }
+  .site-footer { width: 100%; background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 34px 20px; font-size: 13px; color: #64748b; }
+  .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .footer-brand { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
   .footer-inner a { color: #2563eb; font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
 
-  <!-- 상단 네비게이션 -->
   <header class="navbar">
     <div class="nav-inner">
       <a href="./index.html" onclick="window.location.href='./index.html'; return false;" class="brand-logo" aria-label="신영인테리어 메인">
-        <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none">
           <path d="M50 10L16 35V56L37 68V83H22V76H14V91H45V63L24 51V39L50 20L66 32V22H74V38L84 45V56L76 51V48L50 29" fill="#0F172A"/>
           <path d="M50 10L66 22V14H74V28L84 35V46L50 21V10Z" fill="#1E3A8A"/>
           <path d="M36 41L50 56V91H58V56L72 41L66 35L54 48L42 35L36 41Z" fill="#2563EB"/>
@@ -205,7 +135,6 @@
           </div>
         </div>
       </a>
-
       <nav class="nav-links">
         <a href="./index.html#calculator" class="active">견적 계산기</a>
         <a href="./portfolio.html">시공사례</a>
@@ -214,9 +143,8 @@
     </div>
   </header>
 
-  <!-- 페이지 상단 배너 -->
   <section class="page-header">
-    <svg class="hero-blueprint" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="hero-blueprint" viewBox="0 0 600 400" fill="none">
       <g stroke="#93C5FD" stroke-width="1.2">
         <rect x="60" y="40" width="480" height="320"/>
         <line x1="60" y1="160" x2="320" y2="160"/>
@@ -233,43 +161,34 @@
     </div>
   </section>
 
-  <!-- 계산기 본문 -->
   <main class="calc-wrap">
     <div class="container">
       <div class="calc-top-bar">
         <a href="./index.html" class="back-link">← 메인으로</a>
         <span class="badge">실내건축공사업 등록업체</span>
       </div>
-
       <div class="section-head-row">
         <label>창문별 종류 · 치수 · 수량</label>
         <span class="row-count-pill" id="rowCountBadge">입력 칸 1줄</span>
       </div>
-
       <div class="item-list" id="itemList"></div>
-
       <button type="button" class="add-row-btn" onclick="addItemRow(true)">+ 입력 칸 직접 추가</button>
-
       <div class="result-box">
         <div class="result-title">예상 총 견적 금액</div>
         <div class="result-price" id="totalPrice">0원</div>
         <div class="result-detail" id="priceDetail">가로·세로 길이를 입력하시면 자동으로 계산됩니다.</div>
       </div>
-
-      <div class="note-text">
-        * 헤베(㎡) 단가 기준이며, 창당 최소 면적 2㎡가 적용됩니다.
-      </div>
-
+      <div class="note-text">* 헤베(㎡) 단가 기준이며, 창당 최소 면적 2㎡가 적용됩니다.</div>
       <button type="button" class="copy-btn" onclick="copyEstimate()">📋 견적 내용 간편 복사하기</button>
     </div>
   </main>
 
-  <!-- 푸터 -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
         <div class="footer-brand">신영인테리어</div>
-        <div>담당자: 정기연 · 문의: <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>담당자: 정기연 · E-mail : <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>Tel : <a href="tel:0326661919">032)666-1919</a> / <a href="tel:01094955353">010-9495-5353</a></div>
         <div>주소: 경기도 부천시 석천로30번길 41 1층</div>
       </div>
       <div>
@@ -280,75 +199,52 @@
   </footer>
 
 <script>
-  let lastSummaryText = "";
-  let rowSeq = 0;
+  var lastSummaryText = "";
+  var rowSeq = 0;
+  var SCREEN_OPTIONS =
+    '<option value="28000">방염롤스크린</option>' +
+    '<option value="30000">방염암막롤스크린</option>' +
+    '<option value="30000">방염콤비스크린</option>' +
+    '<option value="34000">방염암막콤비스크린</option>';
 
-  const SCREEN_OPTIONS = `
-    <option value="28000">방염롤스크린</option>
-    <option value="30000">방염암막롤스크린</option>
-    <option value="30000">방염콤비스크린</option>
-    <option value="34000">방염암막콤비스크린</option>
-  `;
-
-  function createRowElement(id, defaultTypePrice = "28000") {
-    const row = document.createElement('div');
+  function createRowElement(id, defaultTypePrice) {
+    var row = document.createElement('div');
     row.className = 'item-row';
     row.dataset.rowId = id;
     row.dataset.autoSpawned = "false";
-
-    row.innerHTML = `
-      <div class="item-top-grid">
-        <div class="type-col">
-          <span class="mini-label">종류</span>
-          <select class="row-type" onchange="calculateAll()">${SCREEN_OPTIONS}</select>
-        </div>
-        <div>
-          <span class="mini-label">가로 (cm)</span>
-          <input type="number" class="row-w" placeholder="150" min="1" oninput="handleSizeInput(this)" onchange="handleSizeInput(this)" onkeydown="if(event.key==='Enter') calculateAll()">
-        </div>
-        <div>
-          <span class="mini-label">세로 (cm)</span>
-          <input type="number" class="row-h" placeholder="150" min="1" oninput="handleSizeInput(this)" onchange="handleSizeInput(this)" onkeydown="if(event.key==='Enter') calculateAll()">
-        </div>
-        <div>
-          <span class="mini-label">수량</span>
-          <input type="number" class="row-qty" placeholder="1" min="1" value="1" oninput="calculateAll()" onchange="calculateAll()">
-        </div>
-        <div>
-          <button type="button" class="remove-btn" onclick="removeItemRow(this)" title="이 줄 삭제">삭제</button>
-        </div>
-      </div>
-      <div class="row-sub-price"></div>
-    `;
-
-    row.querySelector('.row-type').value = defaultTypePrice;
+    row.innerHTML =
+      '<div class="item-top-grid">' +
+        '<div class="type-col"><span class="mini-label">종류</span><select class="row-type" onchange="calculateAll()">' + SCREEN_OPTIONS + '</select></div>' +
+        '<div><span class="mini-label">가로 (cm)</span><input type="number" class="row-w" placeholder="150" min="1" oninput="handleSizeInput(this)" onchange="handleSizeInput(this)"></div>' +
+        '<div><span class="mini-label">세로 (cm)</span><input type="number" class="row-h" placeholder="150" min="1" oninput="handleSizeInput(this)" onchange="handleSizeInput(this)"></div>' +
+        '<div><span class="mini-label">수량</span><input type="number" class="row-qty" placeholder="1" min="1" value="1" oninput="calculateAll()" onchange="calculateAll()"></div>' +
+        '<div><button type="button" class="remove-btn" onclick="removeItemRow(this)">삭제</button></div>' +
+      '</div>' +
+      '<div class="row-sub-price"></div>';
+    row.querySelector('.row-type').value = defaultTypePrice || "28000";
     return row;
   }
 
   function updateRowCountBadge() {
-    const count = document.querySelectorAll('#itemList .item-row').length;
-    document.getElementById('rowCountBadge').textContent = `입력 칸 ${count}줄`;
+    var count = document.querySelectorAll('#itemList .item-row').length;
+    document.getElementById('rowCountBadge').textContent = "입력 칸 " + count + "줄";
   }
 
-  function addItemRow(focusNew = false) {
+  function addItemRow(focusNew) {
     rowSeq += 1;
-    const list = document.getElementById('itemList');
-    const lastRow = list.lastElementChild;
-    const inheritType = lastRow ? lastRow.querySelector('.row-type').value : "28000";
-
-    const row = createRowElement(rowSeq, inheritType);
+    var list = document.getElementById('itemList');
+    var lastRow = list.lastElementChild;
+    var inheritType = lastRow ? lastRow.querySelector('.row-type').value : "28000";
+    var row = createRowElement(rowSeq, inheritType);
     list.appendChild(row);
     updateRemoveButtons();
     updateRowCountBadge();
-
-    if (focusNew) {
-      row.querySelector('.row-w').focus();
-    }
+    if (focusNew) row.querySelector('.row-w').focus();
     calculateAll();
   }
 
   function removeItemRow(btn) {
-    const list = document.getElementById('itemList');
+    var list = document.getElementById('itemList');
     if (list.children.length <= 1) return;
     btn.closest('.item-row').remove();
     updateRemoveButtons();
@@ -357,105 +253,70 @@
   }
 
   function updateRemoveButtons() {
-    const rows = document.querySelectorAll('#itemList .item-row');
-    rows.forEach((row) => {
-      const btn = row.querySelector('.remove-btn');
-      btn.style.visibility = rows.length > 1 ? 'visible' : 'hidden';
+    var rows = document.querySelectorAll('#itemList .item-row');
+    rows.forEach(function(row) {
+      row.querySelector('.remove-btn').style.visibility = rows.length > 1 ? 'visible' : 'hidden';
     });
   }
 
   function handleSizeInput(inputEl) {
-    const row = inputEl.closest('.item-row');
-    const w = parseFloat(row.querySelector('.row-w').value);
-    const h = parseFloat(row.querySelector('.row-h').value);
-    const list = document.getElementById('itemList');
-    const isLastRow = (row === list.lastElementChild);
-
-    if (w > 0 && h > 0 && isLastRow && row.dataset.autoSpawned === "false") {
+    var row = inputEl.closest('.item-row');
+    var w = parseFloat(row.querySelector('.row-w').value);
+    var h = parseFloat(row.querySelector('.row-h').value);
+    var list = document.getElementById('itemList');
+    if (w > 0 && h > 0 && row === list.lastElementChild && row.dataset.autoSpawned === "false") {
       row.dataset.autoSpawned = "true";
       addItemRow(false);
     }
-
     calculateAll();
   }
 
   function calculateAll() {
-    const rows = document.querySelectorAll('#itemList .item-row');
-    let grandTotal = 0;
-    let validCount = 0;
-    let totalQty = 0;
-    const summaryLines = [];
-
-    rows.forEach((row) => {
-      const selectEl = row.querySelector('.row-type');
-      const unitPrice = parseFloat(selectEl.value);
-      const screenName = selectEl.options[selectEl.selectedIndex].text;
-      const w = parseFloat(row.querySelector('.row-w').value);
-      const h = parseFloat(row.querySelector('.row-h').value);
-      const qty = parseInt(row.querySelector('.row-qty').value, 10);
-      const subPriceEl = row.querySelector('.row-sub-price');
-
-      if (!w || w <= 0 || !h || h <= 0 || !qty || qty <= 0) {
-        subPriceEl.textContent = "";
-        return;
-      }
-
-      const areaPerItem = (w / 100) * (h / 100);
-      const appliedAreaPerItem = Math.max(2, areaPerItem);
-      const rowTotal = Math.round(appliedAreaPerItem * unitPrice * qty);
-
-      validCount += 1;
-      totalQty += qty;
-      grandTotal += rowTotal;
-
-      subPriceEl.textContent = `${rowTotal.toLocaleString('ko-KR')}원`;
-      summaryLines.push(
-        `  ${validCount}. ${screenName} / ${w}×${h}cm / ${qty}개 → ${rowTotal.toLocaleString('ko-KR')}원`
-      );
+    var rows = document.querySelectorAll('#itemList .item-row');
+    var grandTotal = 0, validCount = 0, totalQty = 0, summaryLines = [];
+    rows.forEach(function(row) {
+      var selectEl = row.querySelector('.row-type');
+      var unitPrice = parseFloat(selectEl.value);
+      var screenName = selectEl.options[selectEl.selectedIndex].text;
+      var w = parseFloat(row.querySelector('.row-w').value);
+      var h = parseFloat(row.querySelector('.row-h').value);
+      var qty = parseInt(row.querySelector('.row-qty').value, 10);
+      var subPriceEl = row.querySelector('.row-sub-price');
+      if (!w || w <= 0 || !h || h <= 0 || !qty || qty <= 0) { subPriceEl.textContent = ""; return; }
+      var appliedArea = Math.max(2, (w / 100) * (h / 100));
+      var rowTotal = Math.round(appliedArea * unitPrice * qty);
+      validCount += 1; totalQty += qty; grandTotal += rowTotal;
+      subPriceEl.textContent = rowTotal.toLocaleString('ko-KR') + "원";
+      summaryLines.push("  " + validCount + ". " + screenName + " / " + w + "×" + h + "cm / " + qty + "개 → " + rowTotal.toLocaleString('ko-KR') + "원");
     });
-
     if (validCount === 0) {
       document.getElementById('totalPrice').textContent = "0원";
       document.getElementById('priceDetail').textContent = "가로·세로 길이를 입력하시면 자동으로 계산됩니다.";
       lastSummaryText = "";
       return;
     }
-
-    const formattedGrand = grandTotal.toLocaleString('ko-KR') + "원";
+    var formattedGrand = grandTotal.toLocaleString('ko-KR') + "원";
     document.getElementById('totalPrice').textContent = formattedGrand;
-    document.getElementById('priceDetail').textContent =
-      `총 ${validCount}개 규격 · 총 ${totalQty}개 수량 합산`;
-
+    document.getElementById('priceDetail').textContent = "총 " + validCount + "개 규격 · 총 " + totalQty + "개 수량 합산";
     lastSummaryText =
-      `[신영인테리어 롤스크린 예상 견적]\n` +
-      summaryLines.join("\n") + `\n` +
-      `- 총 수량: ${totalQty}개\n` +
-      `- 예상 총 견적: ${formattedGrand}\n` +
-      `문의: 신영인테리어 정기연 (www3027@hanmail.net)`;
+      "[신영인테리어 롤스크린 예상 견적]\n" + summaryLines.join("\n") + "\n" +
+      "- 총 수량: " + totalQty + "개\n- 예상 총 견적: " + formattedGrand + "\n" +
+      "E-mail : www3027@hanmail.net\nTel : 032)666-1919 / 010-9495-5353";
   }
 
   function copyEstimate() {
-    if (!lastSummaryText) {
-      alert("먼저 가로와 세로 길이를 입력해 주세요!");
-      const firstW = document.querySelector('#itemList .row-w');
-      if (firstW) firstW.focus();
-      return;
-    }
-    navigator.clipboard.writeText(lastSummaryText).then(() => {
+    if (!lastSummaryText) { alert("먼저 가로와 세로 길이를 입력해 주세요!"); return; }
+    navigator.clipboard.writeText(lastSummaryText).then(function() {
       alert("견적 내용이 복사되었습니다!");
-    }).catch(() => {
-      const ta = document.createElement("textarea");
-      ta.value = lastSummaryText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+    }).catch(function() {
+      var ta = document.createElement("textarea");
+      ta.value = lastSummaryText; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
       alert("견적 내용이 복사되었습니다!");
     });
   }
 
   addItemRow(false);
 </script>
-
 </body>
 </html>
