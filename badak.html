@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바닥재 견적 계산기 | 신영인테리어</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: #1e293b;
+    line-height: 1.6;
+    background-color: #f4f7fb;
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 138, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 138, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* 상단 네비게이션 */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand-logo {
+    display: inline-flex; align-items: center; gap: 11px;
+    text-decoration: none; color: #0f172a;
+  }
+  .brand-text-group { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-ko { font-size: 20px; font-weight: 900; color: #0f172a; letter-spacing: -0.6px; }
+  .brand-sub-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .brand-en { font-size: 10px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px; }
+  .brand-spec { font-size: 10.5px; font-weight: 600; color: #64748b; }
+
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a {
+    text-decoration: none; color: #334155; font-size: 14px; font-weight: 700; transition: 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #2563eb; }
+  @media (max-width: 640px) {
+    .brand-spec { display: none; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 13px; }
+  }
+
+  /* 페이지 상단 헤더 */
+  .page-header {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0b132b 0%, #172554 55%, #1e3a8a 100%);
+    color: #ffffff; padding: 44px 20px 42px; text-align: center;
+  }
+  .hero-blueprint {
+    position: absolute; right: 0; top: 0; height: 100%; width: 55%;
+    opacity: 0.14; pointer-events: none;
+  }
+  .page-header-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .page-badge {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 600; color: #dbeafe; margin-bottom: 12px;
+  }
+  .page-header h1 { font-size: 28px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.5px; }
+  .page-header p { font-size: 14px; color: #cbd5e1; margin: 0; }
+  @media (max-width: 440px) {
+    .page-header h1 { font-size: 23px; }
+  }
+
+  /* 계산기 래퍼 */
+  .calc-wrap { padding: 36px 15px 56px; display: flex; justify-content: center; }
+  .container {
+    width: 100%; max-width: 540px; background: #ffffff; border-radius: 16px;
+    border: 1px solid #e2e8f0; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); padding: 26px 24px;
+  }
+  .calc-top-bar {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+  }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .badge {
+    padding: 4px 10px; background: #eff6ff; color: #1d4ed8;
+    font-size: 11.5px; font-weight: 700; border-radius: 999px;
+  }
+
+  /* 바닥재 하위 탭 */
+  .sub-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .sub-tab-btn {
+    flex: 1; padding: 11px 0; border: 1.5px solid #dbeafe; background: #f8fafc;
+    color: #1e3a8a; border-radius: 10px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: 0.2s;
+  }
+  .sub-tab-btn.active {
+    background: #2563eb; color: #fff; border-color: #2563eb;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+  }
+
+  .form-group { margin-bottom: 15px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+  input[type="number"], select {
+    width: 100%; padding: 11px 13px; border: 1.5px solid #d1d5db; border-radius: 10px;
+    font-size: 15px; outline: none; transition: 0.2s; background: #fff; color: #111827;
+  }
+  input[type="number"]:focus, select:focus {
+    border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  input::placeholder { color: #9ca3af; }
+
+  .option-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 15px; display: none;
+  }
+  .checkbox-row {
+    display: flex; align-items: center; gap: 8px; font-size: 14px;
+    font-weight: 600; color: #334155; cursor: pointer; margin: 0;
+  }
+  .checkbox-row input { width: 18px; height: 18px; cursor: pointer; }
+
+  /* 견적 결과 박스 & 반짝이 효과 */
+  .result-box {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+    border-radius: 14px; padding: 22px 18px; text-align: center; margin-top: 18px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  }
+  .result-box::after {
+    content: ""; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(25deg); animation: shine 3.2s infinite ease-in-out; pointer-events: none;
+  }
+  @keyframes shine {
+    0% { left: -60%; }
+    45% { left: 130%; }
+    100% { left: 130%; }
+  }
+  .result-title { font-size: 13px; opacity: 0.92; margin-bottom: 6px; }
+  .result-price { font-size: 29px; font-weight: 800; letter-spacing: -0.5px; margin: 4px 0; }
+  .result-detail { font-size: 13px; opacity: 0.94; margin-top: 6px; line-height: 1.5; }
+
+  .note-text {
+    margin-top: 12px; font-size: 11.5px; color: #64748b; line-height: 1.55; text-align: center;
+  }
+
+  .copy-btn {
+    width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px;
+    background: #10b981; color: #fff; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: 0.2s;
+  }
+  .copy-btn:hover { background: #059669; }
+  .copy-btn:active { transform: scale(0.99); }
+
+  /* 푸터 */
+  .site-footer {
+    background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 34px 20px;
+    font-size: 13px; color: #64748b;
+  }
+  .footer-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  }
+  .footer-brand { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .footer-inner a { color: #2563eb; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" onclick="window.location.href='./index.html'; return false;" class="brand-logo" aria-label="신영인테리어 메인">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10L16 35V56L37 68V83H22V76H14V91H45V63L24 51V39L50 20L66 32V22H74V38L84 45V56L76 51V48L50 29" fill="#0F172A"/>
+          <path d="M50 10L66 22V14H74V28L84 35V46L50 21V10Z" fill="#1E3A8A"/>
+          <path d="M36 41L50 56V91H58V56L72 41L66 35L54 48L42 35L36 41Z" fill="#2563EB"/>
+          <path d="M74 63L82 58V91H74V63Z" fill="#EAB308"/>
+        </svg>
+        <div class="brand-text-group">
+          <span class="brand-ko">신영인테리어</span>
+          <div class="brand-sub-row">
+            <span class="brand-en">SHINYOUNG INTERIOR</span>
+            <span class="brand-spec">실내건축공사 전문</span>
+          </div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="./index.html#calculator" class="active">견적 계산기</a>
+        <a href="./portfolio.html">시공사례</a>
+        <a href="./index.html#contact">견적 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 페이지 상단 배너 -->
+  <section class="page-header">
+    <svg class="hero-blueprint" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#93C5FD" stroke-width="1.2">
+        <rect x="60" y="40" width="480" height="320"/>
+        <line x1="60" y1="160" x2="320" y2="160"/>
+        <line x1="320" y1="40" x2="320" y2="260"/>
+        <line x1="200" y1="160" x2="200" y2="360"/>
+        <rect x="85" y="65" width="110" height="70"/>
+        <rect x="350" y="75" width="160" height="90"/>
+      </g>
+    </svg>
+    <div class="page-header-inner">
+      <span class="page-badge">FLOORING ESTIMATOR</span>
+      <h1>바닥재 견적 계산기</h1>
+      <p>장판 · 데코타일 · 마루 종류와 시공 평형을 선택하면 실시간 예상 견적을 확인하실 수 있습니다</p>
+    </div>
+  </section>
+
+  <!-- 계산기 본문 -->
+  <main class="calc-wrap">
+    <div class="container">
+      <div class="calc-top-bar">
+        <a href="./index.html" class="back-link">← 메인으로</a>
+        <span class="badge">실내건축공사업 등록업체</span>
+      </div>
+
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" onclick="setBadakCategory('jangpan', this)">장판</button>
+        <button type="button" class="sub-tab-btn" onclick="setBadakCategory('decotile', this)">데코타일</button>
+        <button type="button" class="sub-tab-btn" onclick="setBadakCategory('maru', this)">마루</button>
+      </div>
+
+      <div class="form-group">
+        <label for="badakPyeong">시공 평형 (공급면적 기준)</label>
+        <input type="number" id="badakPyeong" placeholder="예: 24" min="1" oninput="calcBadak()" onkeydown="if(event.key==='Enter') calcBadak()">
+      </div>
+
+      <div class="form-group">
+        <label for="badakProduct">제품 선택</label>
+        <select id="badakProduct" onchange="calcBadak()"></select>
+      </div>
+
+      <div class="option-box" id="maruOptionBox">
+        <label class="checkbox-row">
+          <input type="checkbox" id="boyangCheck" checked onchange="calcBadak()">
+          <span>바닥 보양 포함 (평당 3,500원)</span>
+        </label>
+      </div>
+
+      <div class="result-box">
+        <div class="result-title">예상 바닥재 시공 견적</div>
+        <div class="result-price" id="totalPrice">0원</div>
+        <div class="result-detail" id="priceDetail">시공 평형을 입력하시면 자동으로 계산됩니다.</div>
+      </div>
+
+      <div class="note-text">
+        * 빈집 시공 기준 자재·시공비 포함 소비자가 참고 견적입니다. 기존 바닥 철거, 짐 이동, 샌딩 보수에 따라 달라질 수 있습니다.
+      </div>
+
+      <button type="button" class="copy-btn" onclick="copyEstimate()">📋 견적 내용 간편 복사하기</button>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">신영인테리어</div>
+        <div>담당자: 정기연 · 문의: <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>주소: 경기도 부천시 석천로30번길 41 1층</div>
+      </div>
+      <div>
+        <div>실내건축공사업 등록업체</div>
+        <div>© ShinYoung Interior. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  let currentBadakCategory = 'jangpan';
+  let lastSummaryText = "";
+
+  const floorData = {
+    jangpan: {
+      name: "장판",
+      items: [
+        { label: "[LX] 엑스컴포트 5.0mm", price: 130000 },
+        { label: "[LX] 지아소리잠 4.5mm", price: 120000 },
+        { label: "[LX] 지아사랑애 3.2mm", price: 100000 },
+        { label: "[LX] 지아사랑애 2.7mm", price: 90000 },
+        { label: "[LX] 자연애 2.2mm", price: 65000 },
+        { label: "[LX] 은행목 2.0mm", price: 55000 },
+        { label: "[LX] 뉴청맥 1.8mm", price: 45000 },
+        { label: "[대진] 순 5.0mm", price: 95000 },
+        { label: "[대진] 순 3.2mm", price: 75000 },
+        { label: "[대진] 마루 2.2mm", price: 54000 },
+        { label: "[대진] 다솜 1.8mm", price: 40000 }
+      ]
+    },
+    decotile: {
+      name: "데코타일",
+      items: [
+        { label: "[데코타일] 보타닉 우드·사각", price: 61000 },
+        { label: "[데코타일] 에코노 우드·사각", price: 72000 },
+        { label: "[데코타일] 하우스/지아마루스타일", price: 81000 },
+        { label: "[프레스티지] 우드·스톤 5T", price: 165000 },
+        { label: "[프레스티지] 사각 5T", price: 178000 }
+      ]
+    },
+    maru: {
+      name: "마루",
+      items: [
+        { label: "[강그린] 프로 내수보드 6.0T", price: 160000 },
+        { label: "[강그린] 슈퍼 합판 6.0T", price: 170000 },
+        { label: "[강그린] 프로맥스 7.0T", price: 170000 },
+        { label: "[강그린] 와이드 7.0T", price: 180000 },
+        { label: "[강그린] 프로맥스 스페셜 7.0T", price: 185000 },
+        { label: "[강그린] 와이드스페셜 7.5T", price: 190000 },
+        { label: "[강그린] 사각 7.5T", price: 195000 },
+        { label: "[강그린] 사각스페셜 7.5T", price: 205000 },
+        { label: "[에디톤] 직사각 5T", price: 185000 },
+        { label: "[에디톤] 우드 5T", price: 185000 },
+        { label: "[에디톤] 정사각 5T", price: 190000 }
+      ]
+    }
+  };
+
+  function setBadakCategory(cat, btn) {
+    currentBadakCategory = cat;
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const select = document.getElementById('badakProduct');
+    select.innerHTML = '';
+    floorData[cat].items.forEach((item, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = item.label;
+      select.appendChild(opt);
+    });
+
+    document.getElementById('maruOptionBox').style.display = (cat === 'maru') ? 'block' : 'none';
+    calcBadak();
+  }
+
+  function calcBadak() {
+    const pyeongVal = parseFloat(document.getElementById('badakPyeong').value);
+    const selectIdx = document.getElementById('badakProduct').value;
+    const item = floorData[currentBadakCategory].items[selectIdx];
+
+    if (!pyeongVal || pyeongVal <= 0) {
+      document.getElementById('totalPrice').textContent = "0원";
+      document.getElementById('priceDetail').textContent = "시공 평형을 입력하시면 자동으로 계산됩니다.";
+      lastSummaryText = "";
+      return;
+    }
+
+    const realArea = pyeongVal * (27 / 35);
+    const applyPyeong = Math.ceil(realArea * 1.1);
+
+    let unitPrice = item.price;
+    let extraNote = "";
+    if (currentBadakCategory === 'maru' && document.getElementById('boyangCheck').checked) {
+      unitPrice += 3500;
+      extraNote = " (보양 포함)";
+    }
+
+    const total = applyPyeong * unitPrice;
+    const formattedTotal = total.toLocaleString('ko-KR') + "원";
+
+    document.getElementById('totalPrice').textContent = formattedTotal;
+    document.getElementById('priceDetail').textContent = `${pyeongVal}평형 · ${item.label}${extraNote}`;
+
+    lastSummaryText =
+      `[신영인테리어 바닥재 예상 견적]\n` +
+      `- 구분: ${floorData[currentBadakCategory].name}\n` +
+      `- 제품: ${item.label}\n` +
+      `- 평형: ${pyeongVal}평형${extraNote}\n` +
+      `- 예상 견적: ${formattedTotal}\n` +
+      `문의: 신영인테리어 정기연 (www3027@hanmail.net)`;
+  }
+
+  function copyEstimate() {
+    if (!lastSummaryText) {
+      alert("먼저 시공 평형을 입력해 주세요!");
+      return;
+    }
+    navigator.clipboard.writeText(lastSummaryText).then(() => {
+      alert("견적 내용이 복사되었습니다!");
+    }).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      alert("견적 내용이 복사되었습니다!");
+    });
+  }
+
+  setBadakCategory('jangpan', document.querySelector('.sub-tab-btn'));
+</script>
+
+</body>
+</html>

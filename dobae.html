@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도배 견적 계산기 | 신영인테리어</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: #1e293b;
+    line-height: 1.6;
+    background-color: #f4f7fb;
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 138, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 138, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* 상단 네비게이션 */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand-logo {
+    display: inline-flex; align-items: center; gap: 11px;
+    text-decoration: none; color: #0f172a;
+  }
+  .brand-text-group { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-ko { font-size: 20px; font-weight: 900; color: #0f172a; letter-spacing: -0.6px; }
+  .brand-sub-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .brand-en { font-size: 10px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px; }
+  .brand-spec { font-size: 10.5px; font-weight: 600; color: #64748b; }
+
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a {
+    text-decoration: none; color: #334155; font-size: 14px; font-weight: 700; transition: 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #2563eb; }
+  @media (max-width: 640px) {
+    .brand-spec { display: none; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 13px; }
+  }
+
+  /* 페이지 상단 헤더 */
+  .page-header {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0b132b 0%, #172554 55%, #1e3a8a 100%);
+    color: #ffffff; padding: 44px 20px 42px; text-align: center;
+  }
+  .hero-blueprint {
+    position: absolute; right: 0; top: 0; height: 100%; width: 55%;
+    opacity: 0.14; pointer-events: none;
+  }
+  .page-header-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .page-badge {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 600; color: #dbeafe; margin-bottom: 12px;
+  }
+  .page-header h1 { font-size: 28px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.5px; }
+  .page-header p { font-size: 14px; color: #cbd5e1; margin: 0; }
+
+  /* 계산기 래퍼 */
+  .calc-wrap { padding: 36px 15px 56px; display: flex; justify-content: center; }
+  .container {
+    width: 100%; max-width: 540px; background: #ffffff; border-radius: 16px;
+    border: 1px solid #e2e8f0; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); padding: 26px 24px;
+  }
+  .calc-top-bar {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+  }
+  .back-link {
+    font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .badge {
+    padding: 4px 10px; background: #eff6ff; color: #1d4ed8;
+    font-size: 11.5px; font-weight: 700; border-radius: 999px;
+  }
+
+  .form-group { margin-bottom: 15px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+  @media (max-width: 440px) {
+    .form-row { grid-template-columns: 1fr; }
+    .page-header h1 { font-size: 23px; }
+  }
+
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+  input[type="number"], select {
+    width: 100%; padding: 11px 13px; border: 1.5px solid #d1d5db; border-radius: 10px;
+    font-size: 15px; outline: none; transition: 0.2s; background: #fff; color: #111827;
+  }
+  input[type="number"]:focus, select:focus {
+    border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  input::placeholder { color: #9ca3af; }
+
+  /* 견적 결과 박스 & 반짝이 효과 */
+  .result-box {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+    border-radius: 14px; padding: 22px 18px; text-align: center; margin-top: 18px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  }
+  .result-box::after {
+    content: ""; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(25deg); animation: shine 3.2s infinite ease-in-out; pointer-events: none;
+  }
+  @keyframes shine {
+    0% { left: -60%; }
+    45% { left: 130%; }
+    100% { left: 130%; }
+  }
+  .result-title { font-size: 13px; opacity: 0.92; margin-bottom: 6px; }
+  .result-price { font-size: 29px; font-weight: 800; letter-spacing: -0.5px; margin: 4px 0; }
+  .result-detail { font-size: 13px; opacity: 0.94; margin-top: 6px; line-height: 1.55; }
+
+  .note-text {
+    margin-top: 12px; font-size: 11.5px; color: #64748b; line-height: 1.55; text-align: center;
+  }
+
+  .copy-btn {
+    width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px;
+    background: #10b981; color: #fff; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: 0.2s;
+  }
+  .copy-btn:hover { background: #059669; }
+  .copy-btn:active { transform: scale(0.99); }
+
+  /* 푸터 */
+  .site-footer {
+    background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 34px 20px;
+    font-size: 13px; color: #64748b;
+  }
+  .footer-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  }
+  .footer-brand { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .footer-inner a { color: #2563eb; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" onclick="window.location.href='./index.html'; return false;" class="brand-logo" aria-label="신영인테리어 메인">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10L16 35V56L37 68V83H22V76H14V91H45V63L24 51V39L50 20L66 32V22H74V38L84 45V56L76 51V48L50 29" fill="#0F172A"/>
+          <path d="M50 10L66 22V14H74V28L84 35V46L50 21V10Z" fill="#1E3A8A"/>
+          <path d="M36 41L50 56V91H58V56L72 41L66 35L54 48L42 35L36 41Z" fill="#2563EB"/>
+          <path d="M74 63L82 58V91H74V63Z" fill="#EAB308"/>
+        </svg>
+        <div class="brand-text-group">
+          <span class="brand-ko">신영인테리어</span>
+          <div class="brand-sub-row">
+            <span class="brand-en">SHINYOUNG INTERIOR</span>
+            <span class="brand-spec">실내건축공사 전문</span>
+          </div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="./index.html#calculator" class="active">견적 계산기</a>
+        <a href="./portfolio.html">시공사례</a>
+        <a href="./index.html#contact">견적 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 페이지 상단 배너 -->
+  <section class="page-header">
+    <svg class="hero-blueprint" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#93C5FD" stroke-width="1.2">
+        <rect x="60" y="40" width="480" height="320"/>
+        <line x1="60" y1="160" x2="320" y2="160"/>
+        <line x1="320" y1="40" x2="320" y2="260"/>
+        <line x1="200" y1="160" x2="200" y2="360"/>
+        <rect x="85" y="65" width="110" height="70"/>
+        <rect x="350" y="75" width="160" height="90"/>
+      </g>
+    </svg>
+    <div class="page-header-inner">
+      <span class="page-badge">WALLPAPER ESTIMATOR</span>
+      <h1>도배 견적 계산기</h1>
+      <p>천장고 240cm 기준 실제 도배 평수와 롤·인원수를 반영해 예상 견적을 계산합니다</p>
+    </div>
+  </section>
+
+  <!-- 계산기 본문 -->
+  <main class="calc-wrap">
+    <div class="container">
+      <div class="calc-top-bar">
+        <a href="./index.html" class="back-link">← 메인으로</a>
+        <span class="badge">실내건축공사업 등록업체</span>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="dobaePyeong">공급 평형 (평)</label>
+          <input type="number" id="dobaePyeong" placeholder="예: 35" min="1" oninput="calcDobae()" onkeydown="if(event.key==='Enter') calcDobae()">
+        </div>
+        <div>
+          <label for="wallpaperType">도배지 종류</label>
+          <select id="wallpaperType" onchange="calcDobae()">
+            <option value="silk" selected>실크벽지</option>
+            <option value="hapji">장폭합지</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dobaeScope">시공 범위</label>
+        <select id="dobaeScope" onchange="calcDobae()">
+          <option value="all" selected>전체 도배 (벽 + 천장)</option>
+          <option value="wallOnly">벽지만 도배</option>
+        </select>
+      </div>
+
+      <div class="result-box">
+        <div class="result-title">예상 도배 시공 견적</div>
+        <div class="result-price" id="totalPrice">0원</div>
+        <div class="result-detail" id="priceDetail">공급 평형을 입력하시면 자동으로 계산됩니다.</div>
+      </div>
+
+      <div class="note-text">
+        * 천장고 240cm(2.4m) 기준 실제 도배 평수 환산 후 자재·인건비·부자재가 반영된 참고 견적입니다.
+      </div>
+
+      <button type="button" class="copy-btn" onclick="copyEstimate()">📋 견적 내용 간편 복사하기</button>
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">신영인테리어</div>
+        <div>담당자: 정기연 · 문의: <a href="mailto:www3027@hanmail.net">www3027@hanmail.net</a></div>
+        <div>주소: 경기도 부천시 석천로30번길 41 1층</div>
+      </div>
+      <div>
+        <div>실내건축공사업 등록업체</div>
+        <div>© ShinYoung Interior. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  let lastSummaryText = "";
+
+  // 고정 기준값 (천장고 240cm = 2.4m 기준)
+  const CEILING_HEIGHT_M = 2.4;
+  const SILK_ROLL_PRICE = 65000;       // 실크 65,000원/롤
+  const HAPJI_ROLL_PRICE = 45000;      // 장폭합지 45,000원/롤
+  const SILK_PYEONG_PER_ROLL = 5;      // 실크 1롤당 5도배평 (85평 -> 17롤)
+  const HAPJI_PYEONG_PER_ROLL = 5.5;   // 장폭합지 1롤당 5.5도배평 (85평 -> 16롤)
+  const SILK_PYEONG_PER_PUM = 15;      // 실크 인당 15도배평 소화 (85평 -> 6명)
+  const HAPJI_PYEONG_PER_PUM = 25;     // 합지 인당 25도배평 소화 (85평 -> 4명)
+  const LABOR_PER_PUM = 290000 + 10000; // 인건비 29만 원 + 식사비 1만 원 내장 = 300,000원
+
+  function formatManWon(won) {
+    const man = Math.round(won / 10000);
+    return "약 " + man.toLocaleString("ko-KR") + "만 원";
+  }
+
+  function calcDobae() {
+    const pyeong = parseFloat(document.getElementById('dobaePyeong').value);
+    const wallpaperType = document.getElementById('wallpaperType').value;
+    const scope = document.getElementById('dobaeScope').value;
+
+    const isSilk = wallpaperType === 'silk';
+    const typeLabel = isSilk ? '실크벽지' : '장폭합지';
+    const scopeLabel = scope === 'all' ? '전체 도배 (벽+천장)' : '벽지만 도배';
+
+    if (!pyeong || pyeong <= 0) {
+      document.getElementById('totalPrice').textContent = "0원";
+      document.getElementById('priceDetail').textContent = "공급 평형을 입력하시면 자동으로 계산됩니다.";
+      lastSummaryText = "";
+      return;
+    }
+
+    // 1. 입력 평수 -> 실제 도배 평수 전환 (높이 240cm 기준: 35평 전체 -> 85도배평)
+    const heightRatio = CEILING_HEIGHT_M / 2.4;
+    const areaMultiplier = scope === 'all' ? (85 / 35) : (60 / 35);
+    const dobaePyeong = Math.round(pyeong * areaMultiplier * heightRatio);
+
+    // 2. 도배지 롤 수 및 자재비 (전환된 도배 평수 기준)
+    const rollUnitPrice = isSilk ? SILK_ROLL_PRICE : HAPJI_ROLL_PRICE;
+    const pyeongPerRoll = isSilk ? SILK_PYEONG_PER_ROLL : HAPJI_PYEONG_PER_ROLL;
+    const rolls = Math.max(1, Math.ceil(dobaePyeong / pyeongPerRoll));
+    const materialCost = rolls * rollUnitPrice;
+
+    // 3. 인건비 인원 수 및 금액 (전환된 도배 평수 기준, 식사비 1만 원 내장)
+    const pyeongPerPum = isSilk ? SILK_PYEONG_PER_PUM : HAPJI_PYEONG_PER_PUM;
+    const pumCount = Math.max(1, Math.ceil(dobaePyeong / pyeongPerPum));
+    const laborCost = pumCount * LABOR_PER_PUM;
+
+    // 4. 부자재 및 총액(부가세 10% 포함)
+    const auxCost = pumCount * 45000 + 80000;
+    const total = (laborCost + materialCost + auxCost) * 1.10;
+    const formatted = formatManWon(total);
+
+    document.getElementById('totalPrice').textContent = formatted;
+    document.getElementById('priceDetail').textContent =
+      `공급 ${pyeong}평 (도배평수 약 ${dobaePyeong}평) · ${typeLabel} ${rolls}롤 · ${scopeLabel}`;
+
+    lastSummaryText =
+      `[신영인테리어 도배 예상 견적]\n` +
+      `- 공급 평형: ${pyeong}평 (도배면적 약 ${dobaePyeong}평 / 높이 240cm 기준)\n` +
+      `- 도배지: ${typeLabel} (${rolls}롤)\n` +
+      `- 시공 범위: ${scopeLabel}\n` +
+      `- 예상 견적: ${formatted}\n` +
+      `문의: 신영인테리어 정기연 (www3027@hanmail.net)`;
+  }
+
+  function copyEstimate() {
+    if (!lastSummaryText) {
+      alert("먼저 공급 평형을 입력해 주세요!");
+      return;
+    }
+    navigator.clipboard.writeText(lastSummaryText).then(() => {
+      alert("견적 내용이 복사되었습니다!");
+    }).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      alert("견적 내용이 복사되었습니다!");
+    });
+  }
+</script>
+
+</body>
+</html>
